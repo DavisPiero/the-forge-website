@@ -1,7 +1,7 @@
 ---
 // Decorative only: a step-sequencer grid tilted in 3D behind the hero, faded and glowing.
 // Not clickable (aria-hidden, no pointer events). It tilts a few degrees toward the mouse on
-// desktop (smoothed; off on touch and reduced motion).
+// desktop (smoothed; off on touch and reduced motion). A static shine sits across the board.
 const rows = [
   [0, 3, 6, 10, 11],            // kick
   [4, 12],                      // snare
@@ -20,6 +20,7 @@ const rows = [
       {rows.map((on, r) => (
         <div class="r">{Array.from({ length: 16 }, (_, i) => <span class:list={['p', { on: on.includes(i), beat: i % 4 === 0 }]} style={`--i:${i};--r:${r}`}></span>)}</div>
       ))}
+      <div class="shine"></div>
     </div>
     </div>
   </div>
@@ -46,6 +47,8 @@ const rows = [
   /* Page-open "construct": lit notes type in column by column, like a pattern being written. */
   @keyframes type-in { from { background: #24282b; border-color: #33383c; box-shadow: none; transform: scale(.7); }
     55% { filter: brightness(1.7); transform: scale(1.08); } to { transform: none; } }
+  .shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(115deg, transparent 18%, rgba(226,227,225,.08) 34%, rgba(226,227,225,.22) 45%, rgba(226,227,225,.07) 56%, transparent 74%); }
   @keyframes pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
   @media (prefers-reduced-motion: reduce) { .p.on { animation: none; } }
   @media (min-width: 1200px) { .stage { width: 1320px; left: 64%; perspective: 1400px; } .board { padding: 34px; gap: 13px; border-radius: 28px; } .r { gap: 11px; } .p { border-radius: 9px; } }
