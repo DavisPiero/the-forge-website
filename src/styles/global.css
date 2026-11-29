@@ -1,0 +1,65 @@
+/* THE FORGE brand tokens: the agreed palette. Do not add a new dominant colour. */
+:root {
+  --charcoal: #17191B;  /* primary background */
+  --graphite: #292D30;  /* panels and surfaces */
+  --titanium: #737A80;  /* secondary controls, dividers */
+  --amber:    #D58A36;  /* accent: actions, active states */
+  --silver:   #E2E3E1;  /* primary text */
+  --muted:    #AEB3B6;  /* secondary text (silver at lower contrast) */
+  --line:     #33383C;  /* hairlines between charcoal and graphite */
+
+  --font: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 6px;
+  --max: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--charcoal); color-scheme: dark; }
+body { margin: 0; color: var(--silver); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+img, svg { max-width: 100%; display: block; }
+a { color: var(--amber); text-underline-offset: 3px; }
+a:hover { color: #e6a057; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.eyebrow { color: var(--amber); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+.muted { color: var(--muted); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(32px, 5vw, 56px); letter-spacing: .02em; }
+h2 { font-size: clamp(24px, 3vw, 32px); }
+h3 { font-size: 18px; }
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+  border-radius: var(--radius); font-weight: 600; text-decoration: none; font-size: 15px;
+  border: 1px solid var(--titanium); color: var(--silver); background: transparent;
+}
+.btn:hover { border-color: var(--silver); color: var(--silver); }
+.btn.primary { background: var(--amber); border-color: var(--amber); color: var(--charcoal); }
+.btn.primary:hover { background: #e09a4d; color: var(--charcoal); }
+.btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: var(--graphite); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card h3 { margin-top: 4px; }
+.badge {
+  display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 3px; border: 1px solid var(--titanium); color: var(--muted);
+}
+.badge.amber { border-color: var(--amber); color: var(--amber); }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: .04em; }
+
+.page-head { padding-top: 64px; padding-bottom: 24px; }
+.page-head p:not(.eyebrow) { max-width: 680px; color: var(--muted); font-size: 18px; }
+.notice {
+  border-left: 3px solid var(--amber); background: var(--graphite); padding: 14px 18px;
+  border-radius: 0 var(--radius) var(--radius) 0; color: var(--muted); font-size: 14px;
+}
+code { font-family: var(--mono); font-size: .9em; background: var(--graphite); padding: 1px 5px; border-radius: 3px; }
+.page-head + section { padding-top: 24px; border-top: 0; }

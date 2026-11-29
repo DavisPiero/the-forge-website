@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const sections = [
+  ['Installation guides', 'Installing THE FORGE STUDIO on macOS and Windows, choosing your audio device and setting latency.', 'With the first release'],
+  ['User manual', 'Playlist, Piano Roll, Channel Rack, Mixer, Browser and the Vocal Studio, explained.', 'Written alongside each feature'],
+  ['Tutorials', 'Make your first beat, record a vocal, load a FORGE VOCALS preset, export a song.', 'With the first release'],
+  ['Troubleshooting', 'Audio dropouts, MIDI devices, missing effects in presets, plugin scanning.', 'With the first release'],
+];
+---
+<Base title="Docs" description="Guides, manuals and troubleshooting for THE FORGE.">
+  <div class="wrap page-head">
+    <p class="eyebrow">Documentation</p>
+    <h1>Guides and manuals</h1>
+    <p>Documentation is written alongside the software, so each guide is published when the feature it describes is ready.</p>
+  </div>
+  <section>
+    <div class="wrap grid">
+      {sections.map(([t, d, s]) => (
+        <div class="card"><span class="badge">{s}</span><h3 style="margin-top:12px">{t}</h3><p class="muted">{d}</p></div>
+      ))}
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>For developers</h2>
+      <p class="muted">THE FORGE STUDIO reads a public content catalogue to discover presets and sound packs: <a href={url('catalog/index.json')}><code>catalog/index.json</code></a>.</p>
+    </div>
+  </section>
+</Base>

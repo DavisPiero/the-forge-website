@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from '../components/Loader.astro';
+import { url } from '../lib/url';
+---
+<Base title="Page not found">
+  <div class="wrap page-head" style="text-align:center;display:grid;justify-items:center;gap:8px;padding-bottom:80px">
+    <Loader width={200} label="Hammer striking an anvil" />
+    <p class="eyebrow">404</p>
+    <h1>This page hasn’t been forged yet</h1>
+    <p>The page you’re looking for doesn’t exist.</p>
+    <a class="btn primary" href={url()}>Back to home</a>
+  </div>
+</Base>

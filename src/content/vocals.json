@@ -1,0 +1,17 @@
+[
+  {
+    "id": "travis-scott-inspired",
+    "name": "Travis Scott-inspired",
+    "inspiration": "Travis Scott",
+    "genres": ["Trap", "Psychedelic rap", "Melodic rap"],
+    "status": "in-development",
+    "version": null,
+    "minAppVersion": null,
+    "summary": "Dark, atmospheric, heavily processed melodic-rap vocals: hard key-aware tuning, wide doubles, separate ad-lib processing and large dark reverb with tempo delays.",
+    "roles": ["Main lead", "Melodic hook", "Ad-libs", "Atmospheric layers"],
+    "macros": ["Tuning intensity", "Thickness", "Reverb", "Delay", "Distortion", "Width", "Ad-lib intensity"],
+    "notes": "Built from published interviews, listening analysis and testing on original vocals. Settings are our own interpretation, not the artist's actual chain.",
+    "download": null,
+    "preview": null
+  }
+]

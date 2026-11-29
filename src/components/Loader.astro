@@ -1,0 +1,24 @@
+---
+// THE FORGE loading animation: the hammer striking the anvil.
+// Same artwork as public/brand/loader.svg. Respects reduced-motion.
+interface Props { width?: number; label?: string; }
+const { width = 120, label = 'Loading' } = Astro.props;
+---
+<svg class="forge-loader" width={width} viewBox="0 -28 120 104" role="img" aria-label={label}>
+  <path fill="#737A80" d="M10 40 Q28 40 38 38 H96 V48 H86 L79 55 V63 H92 V70 H46 V63 H59 V55 L52 48 H40 Q26 47 10 40 Z" />
+  <g class="spark" stroke="#D58A36" stroke-width="2.2" stroke-linecap="round">
+    <path d="M52 34 L46 30" /><path d="M78 34 L84 30" /><path d="M60 31 L58 25" /><path d="M70 31 L72 25" />
+  </g>
+  <g class="hammer" fill="#D58A36">
+    <path d="M58 38 V13 L61 5 H69 L72 13 V38 Z" />
+    <path d="M72 19 H110 Q115 22 110 25 H72 Z" />
+  </g>
+</svg>
+
+<style>
+  .hammer { transform-box: view-box; transform-origin: 112px 22px; animation: strike 1s cubic-bezier(.55,0,.75,.2) infinite; }
+  .spark { opacity: 0; transform-box: view-box; transform-origin: 65px 38px; animation: spark 1s linear infinite; }
+  @keyframes strike { 0% { transform: rotate(38deg); } 45% { transform: rotate(0); } 52% { transform: rotate(3deg); } 100% { transform: rotate(38deg); } }
+  @keyframes spark { 0%, 42% { opacity: 0; transform: scale(.4); } 46% { opacity: 1; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
+  @media (prefers-reduced-motion: reduce) { .hammer, .spark { animation: none; } }
+</style>

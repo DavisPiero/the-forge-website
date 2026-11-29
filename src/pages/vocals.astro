@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import vocals from '../content/vocals.json';
+
+const genres = [...new Set(vocals.flatMap((v) => v.genres))].sort();
+const statusLabel: Record<string, string> = { 'in-development': 'In development', available: 'Available', planned: 'Planned' };
+---
+<Base title="FORGE VOCALS" description="Artist-inspired vocal presets for THE FORGE STUDIO.">
+  <div class="wrap page-head">
+    <p class="eyebrow">FORGE VOCALS</p>
+    <h1>Artist-inspired vocal presets</h1>
+    <p>Complete vocal setups, not single effects. Each preset builds the whole chain (tuning, EQ, compression, saturation, reverb, delay, doubles and ad-lib processing) and gives you a few big controls to fit it to your voice.</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="filters" role="search">
+        <input id="q" type="search" placeholder="Search presets, artists, genres" aria-label="Search presets" />
+        <select id="genre" aria-label="Filter by genre">
+          <option value="">All genres</option>
+          {genres.map((g) => <option value={g}>{g}</option>)}
+        </select>
+      </div>
+
+      <div class="list" id="list">
+        {vocals.map((v) => (
+          <article class="card preset" data-search={`${v.name} ${v.inspiration} ${v.genres.join(' ')}`.toLowerCase()} data-genres={v.genres.join('|')}>
+            <div class="top">
+              <div>
+                <span class={`badge ${v.status === 'available' ? 'amber' : ''}`}>{statusLabel[v.status] ?? v.status}</span>
+                <h2>{v.name}</h2>
+                <p class="genres muted">{v.genres.join(' · ')}</p>
+              </div>
+              <div class="actions">
+                {v.download
+                  ? <a class="btn primary" href={v.download}>Download</a>
+                  : <span class="muted small">Download available when released</span>}
+              </div>
+            </div>
+            <p>{v.summary}</p>
+            <div class="cols">
+              <div><h3>Vocal roles</h3><ul>{v.roles.map((r) => <li>{r}</li>)}</ul></div>
+              <div><h3>Main controls</h3><ul>{v.macros.map((m) => <li>{m}</li>)}</ul></div>
+              <div>
+                <h3>Compatibility</h3>
+                <p class="muted small">{v.minAppVersion ? `THE FORGE STUDIO ${v.minAppVersion} or later` : 'Will require the first STUDIO release with the vocal suite.'}</p>
+                <p class="muted small">Pitch correction follows your song’s key and scale.</p>
+              </div>
+            </div>
+            <p class="notice">{v.notes} Not affiliated with or endorsed by {v.inspiration}.</p>
+          </article>
+        ))}
+      </div>
+      <p id="empty" class="muted" hidden>No presets match your search.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How installing will work</h2>
+      <ol class="steps">
+        <li><b>Find</b> a preset here or in the preset browser inside THE FORGE STUDIO.</li>
+        <li><b>Download</b> the <code>.forgevox</code> file. It contains settings only, never programs.</li>
+        <li><b>Open</b> it. THE FORGE checks the signature, the version and that every effect it needs is available, and tells you clearly if anything is missing.</li>
+        <li><b>Load</b> it onto a vocal track. The lead, doubles, ad-lib and atmosphere tracks are set up for you.</li>
+        <li><b>Adjust</b> the big controls, or open any effect and change every setting.</li>
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const genre = document.getElementById('genre') as HTMLSelectElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('.preset')];
+  const empty = document.getElementById('empty')!;
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (!term || c.dataset.search!.includes(term)) && (!genre.value || c.dataset.genres!.split('|').includes(genre.value));
+      c.hidden = !ok; if (ok) shown++;
+    }
+    empty.hidden = shown > 0;
+  }
+  q.addEventListener('input', apply);
+  genre.addEventListener('change', apply);
+</script>
+
+<style>
+  .filters { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .filters input, .filters select {
+    background: var(--graphite); color: var(--silver); border: 1px solid var(--titanium); border-radius: var(--radius);
+    padding: 10px 12px; font: inherit; font-size: 15px;
+  }
+  .filters input { flex: 1; min-width: 220px; }
+  .preset { padding: 28px; }
+  .preset[hidden] { display: none; }
+  .top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .preset h2 { margin: 10px 0 2px; }
+  .genres { margin: 0 0 8px; font-size: 14px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+  .cols h3 { font-size: 13px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .cols ul { margin: 0; padding-left: 18px; }
+  .small { font-size: 13.5px; }
+  .steps { padding-left: 22px; max-width: 760px; }
+  .steps li { margin-bottom: 10px; color: var(--muted); }
+  .steps b { color: var(--silver); }
+</style>

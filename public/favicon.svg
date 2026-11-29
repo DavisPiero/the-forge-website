@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="THE FORGE">
+  <rect width="64" height="64" rx="10" fill="#17191B"/>
+  <g fill="#D58A36" transform="rotate(-38 32 32)">
+    <path d="M13 13 H39 L50 16.5 V23.5 L39 27 H13 Z"/>
+    <path d="M28.5 27 H35.5 L36.5 51 Q36.5 54 32 54 Q27.5 54 27.5 51 Z"/>
+  </g>
+</svg>

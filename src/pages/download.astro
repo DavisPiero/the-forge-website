@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from '../components/Loader.astro';
+import { url } from '../lib/url';
+
+const platforms = [
+  ['macOS', 'Apple Silicon (M1 and later)', 'Primary platform. Signed and notarised DMG.'],
+  ['macOS', 'Intel', 'Under evaluation. Not yet confirmed.'],
+  ['Windows', 'Windows 10 / 11 (64-bit)', 'Installer with WASAPI and ASIO support.'],
+];
+---
+<Base title="Download" description="Download THE FORGE STUDIO for macOS and Windows.">
+  <div class="wrap page-head">
+    <p class="eyebrow">Download</p>
+    <h1>THE FORGE STUDIO</h1>
+    <p>The first public build isn’t ready yet. This page will host the installers, release notes and system requirements as soon as it is.</p>
+  </div>
+
+  <section>
+    <div class="wrap forging">
+      <Loader width={180} label="Building the first release" />
+      <div>
+        <h2>The first release is being built</h2>
+        <p class="muted">Next up: a working build that plays real audio through your Mac’s audio device, with transport, metronome and a step sequencer. Progress is posted on <a href={url('updates')}>Updates</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Platforms</h2>
+      <table>
+        <thead><tr><th>System</th><th>Version</th><th>Notes</th><th>Status</th></tr></thead>
+        <tbody>
+          {platforms.map(([os, v, n]) => (
+            <tr><td>{os}</td><td>{v}</td><td class="muted">{n}</td><td><span class="badge">Not yet available</span></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>System requirements</h2>
+      <p class="notice">Exact requirements will be published with the first build, once they have been measured on real hardware.</p>
+      <h3 style="margin-top:28px">Release notes</h3>
+      <p class="muted">See <a href={url('updates')}>Updates</a> for the full version history.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .forging { display: flex; gap: 32px; align-items: center; }
+  .forging :global(svg) { flex: none; }
+  @media (max-width: 640px) { .forging { flex-direction: column; align-items: flex-start; } }
+</style>

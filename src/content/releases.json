@@ -1,0 +1,24 @@
+[
+  {
+    "date": "2026-11-29",
+    "product": "Website",
+    "version": "0.1.0",
+    "title": "THE FORGE website is live",
+    "items": [
+      "First public version of the official website.",
+      "FORGE VOCALS catalogue opens with the Travis Scott-inspired preset (in development).",
+      "Machine-readable content catalogue at catalog/index.json for THE FORGE STUDIO."
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "product": "THE FORGE STUDIO",
+    "version": "—",
+    "title": "Architecture approved",
+    "items": [
+      "Tauri 2 + React interface with a separate native C++ (JUCE) audio engine.",
+      "macOS (Apple Silicon) first, Windows 10/11 supported.",
+      "Next milestone: a first working build that plays real audio."
+    ]
+  }
+]

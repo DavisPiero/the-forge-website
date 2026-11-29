@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from '../components/Loader.astro';
+import releases from '../content/releases.json';
+import vocals from '../content/vocals.json';
+import { url } from '../lib/url';
+
+const features = [
+  ['Piano Roll', 'Draw, move and resize notes, edit velocity, quantise, and see the song’s scale on the keys.'],
+  ['Channel Rack', 'Pattern-based instruments and samples with a step sequencer, routed to the mixer.'],
+  ['Playlist', 'Arrange patterns, audio and automation on a multitrack timeline.'],
+  ['Mixer', 'Inserts, sends, buses, effect chains and metering, with master processing.'],
+  ['Vocal Studio', 'Record, comp takes and process vocals in one place, with punch-in and count-in.'],
+  ['Built-in effects', 'EQ, compression, de-essing, reverb, delay, saturation, key-aware pitch correction and more.'],
+];
+const milestones = [
+  ['M0', 'Official website', 'done'],
+  ['M1', 'First working build: real audio, transport, step sequencer', 'now'],
+  ['M2', 'Piano Roll with sampler and synth', ''],
+  ['M3', 'Playlist, save and open projects', ''],
+  ['M4', 'Mixer and first effects', ''],
+  ['M5', 'Vocal recording', ''],
+  ['M6', 'Vocal processing suite', ''],
+  ['M7', 'FORGE VOCALS: first preset', ''],
+];
+const first = vocals[0];
+---
+<Base title="Home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Music production studio · macOS &amp; Windows</p>
+        <h1>THE FORGE</h1>
+        <p class="lead">Don’t just make music. <span class="amber">Forge it.</span></p>
+        <p class="muted intro">A professional studio for writing, recording, mixing and finishing songs, with artist-inspired vocal presets and downloadable sound libraries that load straight into your project.</p>
+        <div class="ctas">
+          <a class="btn primary" href={url('vocals')}>Explore FORGE VOCALS</a>
+          <a class="btn" href={url('updates')}>Follow development</a>
+        </div>
+        <p class="status"><span class="badge amber">In development</span> <span class="muted">No public build yet. Built for Apple Silicon first.</span></p>
+      </div>
+      <div class="hero-art"><Loader width={420} label="Hammer striking an anvil" /></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Three parts, one workflow</p>
+      <h2>Studio, vocals and sounds that work together</h2>
+      <div class="grid products">
+        <a class="card product" href={url('download')}>
+          <span class="badge">Desktop app</span>
+          <h3>THE FORGE STUDIO</h3>
+          <p class="muted">The full studio: compose, record, mix and export. Native audio engine with low-latency recording.</p>
+        </a>
+        <a class="card product" href={url('vocals')}>
+          <span class="badge">Vocal presets</span>
+          <h3>FORGE VOCALS</h3>
+          <p class="muted">Complete vocal chains inspired by artists’ production styles. Load one onto a vocal track and adjust seven big controls.</p>
+        </a>
+        <a class="card product" href={url('sounds')}>
+          <span class="badge">Sound library</span>
+          <h3>FORGE SOUNDS</h3>
+          <p class="muted">Drum kits, 808s, pianos, guitars and orchestral libraries, installed in one click.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Planned for THE FORGE STUDIO 1.0</p>
+      <h2>Everything you need to finish a song</h2>
+      <div class="grid">
+        {features.map(([t, d]) => <div class="card"><h3>{t}</h3><p class="muted">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">First FORGE VOCALS preset</p>
+        <h2>{first.name}</h2>
+        <p class="muted">{first.summary}</p>
+        <p><a href={url('vocals')}>See the preset →</a></p>
+      </div>
+      <div>
+        <p class="eyebrow">Roadmap</p>
+        <ol class="roadmap">
+          {milestones.map(([id, t, s]) => (
+            <li class={s}><span class="mid">{id}</span><span>{t}</span>{s === 'done' && <span class="badge">Done</span>}{s === 'now' && <span class="badge amber">Next</span>}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Latest</p>
+      <h2>Announcements</h2>
+      <div class="grid">
+        {releases.slice(0, 3).map((r) => (
+          <article class="card">
+            <p class="muted small">{r.date} · {r.product}</p>
+            <h3>{r.title}</h3>
+            <p class="muted">{r.items[0]}</p>
+          </article>
+        ))}
+      </div>
+      <p><a href={url('updates')}>All updates →</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 72px 0 88px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .hero h1 { letter-spacing: .14em; font-weight: 800; margin-top: 12px; }
+  .lead { font-size: clamp(20px, 2.4vw, 26px); margin: 0 0 16px; }
+  .amber { color: var(--amber); }
+  .intro { font-size: 18px; max-width: 560px; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 22px; }
+  .status { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+  .hero-art { background: var(--graphite); border: 1px solid var(--line); border-radius: 10px; padding: 32px; display: grid; place-items: center; }
+  .products { margin-top: 28px; }
+  .product { text-decoration: none; color: var(--silver); transition: border-color .15s; }
+  .product:hover { border-color: var(--amber); color: var(--silver); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .roadmap { list-style: none; padding: 0; margin: 12px 0 0; }
+  .roadmap li { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .roadmap li.done, .roadmap li.now { color: var(--silver); }
+  .roadmap .mid { font-family: var(--mono); font-size: 13px; color: var(--titanium); width: 28px; }
+  .roadmap li.now .mid { color: var(--amber); }
+  .roadmap .badge { margin-left: auto; }
+  .small { font-size: 13px; margin: 0; }
+  @media (max-width: 820px) {
+    .hero { padding: 40px 0 56px; }
+    .hero-grid, .two { grid-template-columns: 1fr; gap: 32px; }
+    .hero-art { padding: 20px; }
+  }
+</style>
