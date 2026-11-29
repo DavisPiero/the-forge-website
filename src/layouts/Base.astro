@@ -59,7 +59,6 @@ const fullTitle = title === 'Home' ? 'The Forge — Don’t just make music. For
   </header>
 
   <main id="main"><slot /></main>
-  <div class="spot" aria-hidden="true"></div>
 
   <footer class="site-footer">
     <div class="wrap foot">
@@ -92,25 +91,6 @@ const fullTitle = title === 'Home' ? 'The Forge — Don’t just make music. For
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     window.matchMedia('(min-width: 821px)').addEventListener('change', (m) => m.matches && setOpen(false));
 
-    // Mouse spotlight: a wide, feathered glow that follows the cursor (fine pointers only; CSS hides it otherwise)
-    const spot = document.querySelector<HTMLElement>('.spot');
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
-    if (spot && fine.matches && !still.matches) {
-      let x = innerWidth / 2, y = innerHeight / 3, tx = x, ty = y, raf = 0;
-      const step = () => {
-        x += (tx - x) * 0.22; y += (ty - y) * 0.22;
-        spot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
-      };
-      addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        tx = e.clientX; ty = e.clientY;
-        spot.classList.add('on');
-        if (!raf) raf = requestAnimationFrame(step);
-      }, { passive: true });
-      document.documentElement.addEventListener('pointerleave', () => spot.classList.remove('on'));
-    }
   </script>
   <script is:inline>
     // Rise-up fade: headings, text, cards and buttons in the page content rise and fade in as they
