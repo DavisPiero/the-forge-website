@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import releases from '../content/releases.json';
+const products = [...new Set(releases.map((r) => r.product))];
 ---
 <Base title="Updates" description="Version history and changelogs for THE FORGE.">
   <div class="wrap page-head">
@@ -9,22 +10,36 @@ import releases from '../content/releases.json';
     <p>New features, fixes and content for THE FORGE STUDIO, FORGE VOCALS, FORGE SOUNDS and this website.</p>
   </div>
   <section>
-    <div class="wrap log">
-      {releases.map((r) => (
-        <article class="entry">
-          <div class="meta"><time datetime={r.date}>{r.date}</time><span class="badge">{r.product}</span>{r.version !== '—' && <span class="muted">v{r.version}</span>}</div>
-          <div>
-            <h2>{r.title}</h2>
-            <ul>{r.items.map((i) => <li>{i}</li>)}</ul>
-          </div>
-        </article>
-      ))}
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter by product">
+        <button class="chip-btn" type="button" data-p="" aria-pressed="true">All</button>
+        {products.map((p) => <button class="chip-btn" type="button" data-p={p} aria-pressed="false">{p}</button>)}
+      </div>
+      <div class="log">
+        {releases.map((r) => (
+          <article class="entry" data-p={r.product}>
+            <div class="meta"><time datetime={r.date}>{r.date}</time><span class="badge">{r.product}</span>{r.version !== '—' && <span class="muted">v{r.version}</span>}</div>
+            <div><h2>{r.title}</h2><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
 
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip-btn')];
+  const entries = [...document.querySelectorAll<HTMLElement>('.entry')];
+  chips.forEach((b) => b.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    entries.forEach((e) => (e.hidden = !!b.dataset.p && e.dataset.p !== b.dataset.p));
+  }));
+</script>
+
 <style>
+  .log { margin-top: 16px; }
   .entry { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .entry[hidden] { display: none; }
   .meta { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; color: var(--muted); font-size: 14px; }
   .entry h2 { font-size: 20px; }
   .entry ul { margin: 0; padding-left: 18px; color: var(--muted); }

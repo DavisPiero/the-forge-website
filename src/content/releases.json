@@ -2,6 +2,18 @@
   {
     "date": "2026-11-29",
     "product": "Website",
+    "version": "0.2.0",
+    "title": "New logo and a cleaner, interactive site",
+    "items": [
+      "New rounded hammer logo.",
+      "Try a step sequencer right on the home page.",
+      "Simpler menu with a single Download button.",
+      "Explore what each FORGE VOCALS control does, and filter updates by product."
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "product": "Website",
     "version": "0.1.0",
     "title": "THE FORGE website is live",
     "items": [

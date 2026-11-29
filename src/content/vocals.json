@@ -3,15 +3,87 @@
     "id": "travis-scott-inspired",
     "name": "Travis Scott-inspired",
     "inspiration": "Travis Scott",
-    "genres": ["Trap", "Psychedelic rap", "Melodic rap"],
+    "genres": [
+      "Trap",
+      "Psychedelic rap",
+      "Melodic rap"
+    ],
     "status": "in-development",
     "version": null,
     "minAppVersion": null,
     "summary": "Dark, atmospheric, heavily processed melodic-rap vocals: hard key-aware tuning, wide doubles, separate ad-lib processing and large dark reverb with tempo delays.",
-    "roles": ["Main lead", "Melodic hook", "Ad-libs", "Atmospheric layers"],
-    "macros": ["Tuning intensity", "Thickness", "Reverb", "Delay", "Distortion", "Width", "Ad-lib intensity"],
+    "roles": [
+      "Main lead",
+      "Melodic hook",
+      "Ad-libs",
+      "Atmospheric layers"
+    ],
+    "macros": [
+      {
+        "name": "Tuning intensity",
+        "moves": [
+          "Pitch correction retune speed",
+          "Humanise amount",
+          "Formant of the doubles"
+        ]
+      },
+      {
+        "name": "Thickness",
+        "moves": [
+          "Double and harmony levels",
+          "Saturation drive",
+          "Low-mid EQ"
+        ]
+      },
+      {
+        "name": "Reverb",
+        "moves": [
+          "Dark hall send level",
+          "Reverb decay time",
+          "Reverb high cut"
+        ]
+      },
+      {
+        "name": "Delay",
+        "moves": [
+          "Tempo delay send level",
+          "Feedback",
+          "Ducking under the lead"
+        ]
+      },
+      {
+        "name": "Distortion",
+        "moves": [
+          "Distorted layer level",
+          "Ad-lib distortion drive",
+          "Filter resonance"
+        ]
+      },
+      {
+        "name": "Width",
+        "moves": [
+          "Double panning",
+          "Stereo widener on busses",
+          "Reverb width"
+        ]
+      },
+      {
+        "name": "Ad-lib intensity",
+        "moves": [
+          "Ad-lib pitch shift amount",
+          "Ad-lib filter sweep",
+          "Ad-lib reverb and delay sends"
+        ]
+      }
+    ],
     "notes": "Built from published interviews, listening analysis and testing on original vocals. Settings are our own interpretation, not the artist's actual chain.",
     "download": null,
-    "preview": null
+    "preview": null,
+    "roleDetails": {
+      "Main lead": "Centred, tuned hard to the song's key, controlled dynamics, slightly dark tone with subtle saturation.",
+      "Melodic hook": "The lead chain plus wider doubles and a harmony layer so the hook opens up.",
+      "Ad-libs": "Pitch-shifted, filtered and distorted, panned away from the lead, with heavier reverb and delay.",
+      "Atmospheric layers": "Octave layers drowned in a large dark reverb, filtered so they sit behind everything."
+    }
   }
 ]

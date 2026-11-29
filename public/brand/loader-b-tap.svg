@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Loading">
+<style>.fbh{transform-origin:32px 59px;animation:fbt .9s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes fbt{0%,100%{transform:rotate(0)}45%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.fbh{animation:none}}</style>
+<rect width="64" height="64" rx="14" fill="#17191B"/>
+<g transform="rotate(-35 32 33)"><g class="fbh"><path transform="translate(0 3)" fill="#D58A36" stroke="#D58A36" stroke-width="3" stroke-linejoin="round" d="M17 11 H40 L47.5 13.6 C49.8 14.4 51 16 51 18 V22 C51 24 49.8 25.6 47.5 26.4 L40 29 H36.5 V51 C36.5 54 34.5 56 32 56 C29.5 56 27.5 54 27.5 51 V29 H17 C14 29 12.5 27 12.5 24.5 V15.5 C12.5 13 14 11 17 11 Z"/></g></g></svg>

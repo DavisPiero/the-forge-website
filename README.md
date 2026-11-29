@@ -15,7 +15,7 @@ FORGE VOCALS (artist-inspired vocal presets) and FORGE SOUNDS (instruments and s
 | `src/content/*.json` | The catalogues and changelog. Edit these to add a preset, pack or update |
 | `src/pages/catalog/index.json.ts` | Builds `catalog/index.json`, which THE FORGE STUDIO reads to find content |
 | `src/styles/global.css` | Brand colours and shared styles |
-| `public/brand/` | Logo (`logo.svg`) and loading animation (`loader.svg`) |
+| `public/brand/` | Logo (`logo.svg`) and the three loading-animation options (`loader-a/b/c-*.svg`) |
 | `scripts/check-links.mjs` | Fails the build on broken internal links |
 | `.github/workflows/deploy.yml` | Builds, checks and deploys to GitHub Pages on every push to `main` |
 

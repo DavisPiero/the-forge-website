@@ -63,3 +63,24 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: .04
 }
 code { font-family: var(--mono); font-size: .9em; background: var(--graphite); padding: 1px 5px; border-radius: 3px; }
 .page-head + section { padding-top: 24px; border-top: 0; }
+.btn.small { padding: 8px 14px; font-size: 14px; }
+.btn { transition: background .15s, border-color .15s, transform .1s; }
+.btn:active { transform: translateY(1px); }
+.card { transition: border-color .15s, transform .15s; }
+a.card:hover { border-color: var(--amber); transform: translateY(-2px); }
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-btn {
+  background: transparent; color: var(--muted); border: 1px solid var(--titanium); border-radius: 999px;
+  padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.chip-btn:hover { color: var(--silver); border-color: var(--silver); }
+.chip-btn[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--charcoal); font-weight: 600; }
+@media (max-width: 640px) {
+  section { padding: 48px 0; }
+  .page-head { padding-top: 40px; }
+  .stack-table thead { display: none; }
+  .stack-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .stack-table td { display: block; border: 0; padding: 2px 0; }
+}
