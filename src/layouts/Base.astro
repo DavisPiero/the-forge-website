@@ -91,13 +91,30 @@ const fullTitle = title === 'Home' ? 'The Forge — Don’t just make music. For
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     window.matchMedia('(min-width: 821px)').addEventListener('change', (m) => m.matches && setOpen(false));
 
-    // Gentle reveal on scroll (skipped for reduced motion)
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('[data-reveal]').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
-    }
+  </script>
+  <script is:inline>
+    // Rise-up fade: headings, text, cards and buttons in the page content rise and fade in as they
+    // appear, a few at a time. Runs before first paint (inline) so nothing flashes. Off for reduced motion.
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      const sel = 'h1, h2, h3, p, .card, .btn, .chips, .notice, table, ol, ul, pre, img, [data-reveal]';
+      const picked = [...document.querySelectorAll('#main :is(' + sel + ')')]
+        .filter((el) => !el.closest('[aria-hidden="true"]') && !el.parentElement.closest('#main :is(' + sel + ')'));
+      const done = (el) => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; };
+      const io = new IntersectionObserver((entries) => {
+        let k = 0;
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          el.style.transitionDelay = Math.min(k++, 8) * 70 + 'ms';
+          el.classList.add('in');
+          el.addEventListener('transitionend', () => done(el), { once: true });
+          setTimeout(() => done(el), 1600); // fallback if transitionend never fires
+          io.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -6% 0px' });
+      picked.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+    })();
   </script>
 </body>
 </html>
