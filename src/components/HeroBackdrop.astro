@@ -17,8 +17,8 @@ const rows = [
   <div class="stage">
     <div class="tilt">
     <div class="board">
-      {rows.map((on) => (
-        <div class="r">{Array.from({ length: 16 }, (_, i) => <span class:list={['p', { on: on.includes(i), beat: i % 4 === 0 }]} style={`--i:${i}`}></span>)}</div>
+      {rows.map((on, r) => (
+        <div class="r">{Array.from({ length: 16 }, (_, i) => <span class:list={['p', { on: on.includes(i), beat: i % 4 === 0 }]} style={`--i:${i};--r:${r}`}></span>)}</div>
       ))}
       <div class="shine"></div>
     </div>
@@ -42,7 +42,11 @@ const rows = [
   .p.beat { background: #2a2e31; }
   .p:nth-child(4n+1) { margin-left: 6px; }
   .p.on { background: #D58A36; border-color: #e7a35b;
-    box-shadow: 0 0 14px rgba(213,138,54,.75), 0 0 36px rgba(213,138,54,.35); animation: pulse 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
+    box-shadow: 0 0 14px rgba(213,138,54,.75), 0 0 36px rgba(213,138,54,.35); --d: calc(.35s + var(--i) * .09s + var(--r) * .02s);
+    animation: type-in .35s cubic-bezier(.2,.7,.2,1) var(--d) backwards, pulse 2.4s ease-in-out calc(var(--d) + .4s) infinite; }
+  /* Page-open "construct": lit notes type in column by column, like a pattern being written. */
+  @keyframes type-in { from { background: #24282b; border-color: #33383c; box-shadow: none; transform: scale(.7); }
+    55% { filter: brightness(1.7); transform: scale(1.08); } to { transform: none; } }
   .shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: linear-gradient(115deg, transparent 18%, rgba(226,227,225,.08) 34%, rgba(226,227,225,.22) 45%, rgba(226,227,225,.07) 56%, transparent 74%); }
   @keyframes pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
