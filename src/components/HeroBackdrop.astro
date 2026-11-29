@@ -1,6 +1,7 @@
 ---
 // Decorative only: a step-sequencer grid tilted in 3D behind the hero, faded and glowing.
-// Not interactive (aria-hidden, no pointer events). A slow playhead sweeps across it.
+// Not clickable (aria-hidden, no pointer events). It tilts a few degrees toward the mouse on
+// desktop (smoothed; off on touch and reduced motion). A static shine sits across the board.
 const rows = [
   [0, 3, 6, 10, 11],            // kick
   [4, 12],                      // snare
@@ -14,11 +15,13 @@ const rows = [
 ---
 <div class="backdrop" aria-hidden="true">
   <div class="stage">
+    <div class="tilt">
     <div class="board">
       {rows.map((on) => (
         <div class="r">{Array.from({ length: 16 }, (_, i) => <span class:list={['p', { on: on.includes(i), beat: i % 4 === 0 }]} style={`--i:${i}`}></span>)}</div>
       ))}
-      <div class="sweep"></div>
+      <div class="shine"></div>
+    </div>
     </div>
   </div>
 </div>
@@ -28,6 +31,7 @@ const rows = [
     -webkit-mask-image: radial-gradient(ellipse 70% 75% at 68% 50%, #000 30%, transparent 78%);
             mask-image: radial-gradient(ellipse 70% 75% at 68% 50%, #000 30%, transparent 78%); }
   .stage { position: absolute; top: 50%; left: 62%; width: 980px; perspective: 1100px; transform: translate(-50%, -50%); }
+  .tilt { transform-style: preserve-3d; transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); }
   .board { display: grid; gap: 10px; padding: 26px; border-radius: 22px; position: relative;
     background: linear-gradient(160deg, rgba(41,45,48,.9), rgba(23,25,27,.6));
     border: 1px solid rgba(115,122,128,.25);
@@ -39,10 +43,32 @@ const rows = [
   .p:nth-child(4n+1) { margin-left: 6px; }
   .p.on { background: #D58A36; border-color: #e7a35b;
     box-shadow: 0 0 14px rgba(213,138,54,.75), 0 0 36px rgba(213,138,54,.35); animation: pulse 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
-  .sweep { position: absolute; top: 16px; bottom: 16px; width: 70px; left: 0; border-radius: 10px;
-    background: linear-gradient(90deg, transparent, rgba(226,227,225,.10), transparent); animation: sweep 6.4s linear infinite; }
+  .shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(115deg, transparent 18%, rgba(226,227,225,.08) 34%, rgba(226,227,225,.22) 45%, rgba(226,227,225,.07) 56%, transparent 74%); }
   @keyframes pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
-  @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(930px); } }
-  @media (prefers-reduced-motion: reduce) { .p.on, .sweep { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .p.on { animation: none; } }
+  @media (min-width: 1200px) { .stage { width: 1320px; left: 64%; perspective: 1400px; } .board { padding: 34px; gap: 13px; border-radius: 28px; } .r { gap: 11px; } .p { border-radius: 9px; } }
   @media (max-width: 980px) { .stage { left: 50%; top: 58%; width: 760px; } .board { opacity: .35; } }
 </style>
+
+<script>
+  // Tilt toward the mouse: up to 4°, eased so it feels heavy. Mouse only, not touch or reduced motion.
+  const tilt = document.querySelector<HTMLElement>('.backdrop .tilt');
+  const ok = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tilt && ok) {
+    const MAX = 4;
+    let x = 0, y = 0, gx = 0, gy = 0, raf = 0;
+    const step = () => {
+      x += (gx - x) * 0.05; y += (gy - y) * 0.05;
+      tilt.style.setProperty('--tx', `${(-y * MAX).toFixed(3)}deg`);
+      tilt.style.setProperty('--ty', `${(x * MAX).toFixed(3)}deg`);
+      raf = Math.abs(gx - x) + Math.abs(gy - y) > 0.001 ? requestAnimationFrame(step) : 0;
+    };
+    const aim = (nx: number, ny: number) => { gx = nx; gy = ny; if (!raf) raf = requestAnimationFrame(step); };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      aim((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => aim(0, 0));
+  }
+</script>
