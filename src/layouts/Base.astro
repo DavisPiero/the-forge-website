@@ -4,16 +4,15 @@ import Logo from '../components/Logo.astro';
 import { url } from '../lib/url';
 
 interface Props { title: string; description?: string; }
-const { title, description = 'THE FORGE — a professional music production studio for macOS and Windows. Don’t just make music. Forge it.' } = Astro.props;
+const { title, description = 'The Forge — a professional music production studio for macOS and Windows. Don’t just make music. Forge it.' } = Astro.props;
 const nav = [
-  ['vocals', 'Vocals'],
-  ['sounds', 'Sounds'],
+  ['plugins', 'Plugins'],
   ['updates', 'Updates'],
   ['docs', 'Docs'],
 ];
 const here = Astro.url.pathname;
 const isHere = (p: string) => here.startsWith(url(p));
-const fullTitle = title === 'Home' ? 'THE FORGE — Don’t just make music. Forge it.' : `${title} · THE FORGE`;
+const fullTitle = title === 'Home' ? 'The Forge — Don’t just make music. Forge it.' : `${title} · The Forge`;
 ---
 <!doctype html>
 <html lang="en">
@@ -26,15 +25,19 @@ const fullTitle = title === 'Home' ? 'THE FORGE — Don’t just make music. For
   <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(url('og.png'), Astro.site).href} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
   <script is:inline>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href={url()} aria-label="THE FORGE home">
+      <a class="brand" href={url()} aria-label="The Forge home">
         <Logo size={34} />
-        <span class="wordmark">THE FORGE</span>
+        <span class="wordmark">The Forge</span>
       </a>
       <nav class="desk" aria-label="Main">
         {nav.map(([p, label]) => <a href={url(p)} aria-current={isHere(p) ? 'page' : undefined}>{label}</a>)}
@@ -60,17 +63,17 @@ const fullTitle = title === 'Home' ? 'THE FORGE — Don’t just make music. For
   <footer class="site-footer">
     <div class="wrap foot">
       <div>
-        <a class="brand" href={url()}><Logo size={28} /><span class="wordmark small">THE FORGE</span></a>
+        <a class="brand" href={url()}><Logo size={28} /><span class="wordmark small">The Forge</span></a>
         <p class="muted tag">Don’t just make music. Forge it.</p>
       </div>
       <div class="cols">
-        <div><h4>Products</h4><a href={url('download')}>THE FORGE STUDIO</a><a href={url('vocals')}>FORGE VOCALS</a><a href={url('sounds')}>FORGE SOUNDS</a></div>
+        <div><h4>Products</h4><a href={url('download')}>The Forge Studio</a><a href={url('plugins')}>Vocal presets</a><a href={url('plugins#sounds')}>Sound packs</a></div>
         <div><h4>Resources</h4><a href={url('updates')}>Updates</a><a href={url('docs')}>Docs</a><a href="https://github.com/DavisPiero/the-forge-website">Website source</a></div>
       </div>
     </div>
     <div class="wrap legal muted">
-      <p>FORGE VOCALS artist-inspired presets are independent interpretations of publicly heard production styles. They are not affiliated with, endorsed by, or made with the artists named, and contain no artist recordings or voice models.</p>
-      <p>© 2026 THE FORGE. All rights reserved.</p>
+      <p>Artist-inspired vocal presets are independent interpretations of publicly heard production styles. They are not affiliated with, endorsed by, or made with the artists named, and contain no artist recordings or voice models.</p>
+      <p>© 2026 The Forge. All rights reserved.</p>
     </div>
   </footer>
 
@@ -105,7 +108,7 @@ const fullTitle = title === 'Home' ? 'THE FORGE — Don’t just make music. For
   .site-header { position: sticky; top: 0; z-index: 20; background: rgba(23,25,27,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; gap: 24px; height: 64px; }
   .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--silver); }
-  .wordmark { font-weight: 800; letter-spacing: .28em; font-size: 15px; }
+  .wordmark { font-weight: 800; letter-spacing: .28em; font-size: 15px; text-transform: uppercase; }
   .wordmark.small { font-size: 13px; }
   .desk { display: flex; gap: 2px; margin-left: auto; }
   .desk a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 6px; }

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 120 92" role="img" aria-label="Loading">
-<style>.fch{transform-box:view-box;transform-origin:100px 30px;animation:fcr 1.6s ease-in-out infinite}.fcg{animation:fcg 1.6s linear infinite}
-@keyframes fcr{0%{transform:rotate(30deg)}18%{transform:rotate(0)}30%{transform:rotate(18deg)}42%{transform:rotate(0)}70%,100%{transform:rotate(30deg)}}
-@keyframes fcg{0%,15%{opacity:0}19%{opacity:.8}27%,39%{opacity:0}43%{opacity:.9}62%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.fch,.fcg{animation:none}}</style>
-<path fill="#737A80" stroke="#737A80" stroke-width="2" stroke-linejoin="round" d="M14 51 C26 51 34 50 40 50 H96 V58 H88 C84 58 82 61 82 64 V66 H90 V71 H50 V66 H58 V64 C58 61 56 58 52 58 H42 C30 58 22 55 14 51 Z"/><ellipse class="fcg" cx="64" cy="50" rx="14" ry="2.6" fill="#D58A36"/><g class="fch"><path fill="#D58A36" stroke="#D58A36" stroke-width="3" stroke-linejoin="round" transform="translate(100 30) rotate(-90) translate(-32 -56)" d="M17 11 H40 L47.5 13.6 C49.8 14.4 51 16 51 18 V22 C51 24 49.8 25.6 47.5 26.4 L40 29 H36.5 V51 C36.5 54 34.5 56 32 56 C29.5 56 27.5 54 27.5 51 V29 H17 C14 29 12.5 27 12.5 24.5 V15.5 C12.5 13 14 11 17 11 Z"/></g></svg>

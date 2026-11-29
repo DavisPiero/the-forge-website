@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -34 160 150" role="img" aria-label="Loading">
+<defs>
+  <radialGradient id="fl-flash"><stop offset="0" stop-color="#FFE2B8"/><stop offset=".35" stop-color="#D58A36" stop-opacity=".9"/><stop offset="1" stop-color="#D58A36" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fl-heat" x1="0" x2="1"><stop offset="0" stop-color="#D58A36" stop-opacity="0"/><stop offset=".5" stop-color="#F0A85A"/><stop offset="1" stop-color="#D58A36" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+  .fl-hammer{transform-box:view-box;transform-origin:136px 42.7px;animation:fl-swing 1.4s infinite}
+  .fl-anvil{animation:fl-jolt 1.4s infinite}
+  .fl-flash{transform-box:fill-box;transform-origin:center;opacity:0;animation:fl-flash 1.4s infinite}
+  .fl-ring{transform-box:fill-box;transform-origin:center;opacity:0;animation:fl-ring 1.4s infinite}
+  .fl-heat{opacity:0;animation:fl-heat 1.4s infinite}
+  .fl-spark{opacity:0;animation:fl-spark 1.4s infinite;filter:drop-shadow(0 0 2px #D58A36)}
+  @keyframes fl-swing{
+    0%{transform:rotate(52deg);animation-timing-function:ease-in-out}
+    28%{transform:rotate(60deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+    44%{transform:rotate(0deg);animation-timing-function:ease-out}
+    52%{transform:rotate(9deg);animation-timing-function:ease-in}
+    58%{transform:rotate(1.5deg);animation-timing-function:ease-in-out}
+    100%{transform:rotate(52deg)}}
+  @keyframes fl-jolt{0%,43%,60%,100%{transform:translateY(0)}46%{transform:translateY(2.2px)}50%{transform:translateY(-.8px)}54%{transform:translateY(.4px)}}
+  @keyframes fl-flash{0%,43%{opacity:0;transform:scale(.3)}44.5%{opacity:1;transform:scale(1.15)}52%{opacity:.7;transform:scale(1.3)}68%,100%{opacity:0;transform:scale(1.6)}}
+  @keyframes fl-ring{0%,44%{opacity:0;transform:scale(.3,.3)}46%{opacity:.9}70%,100%{opacity:0;transform:scale(2.4,1.3)}}
+  @keyframes fl-heat{0%,43%{opacity:0}46%{opacity:1}90%,100%{opacity:0}}
+  @keyframes fl-spark{0%,44%{opacity:0;transform:translate(0,0)}45%{opacity:1;transform:translate(0,0)}
+    56%{opacity:1;transform:translate(var(--dx),var(--dy))}
+    72%,100%{opacity:0;transform:translate(calc(var(--dx)*1.5),calc(var(--dy) + 26px))}}
+  @media (prefers-reduced-motion:reduce){.fl-hammer,.fl-anvil,.fl-flash,.fl-ring,.fl-heat,.fl-spark{animation:none}.fl-hammer{transform:rotate(30deg)}}
+</style>
+<g class="fl-anvil">
+  <path fill="#737A80" stroke="#737A80" stroke-width="2" stroke-linejoin="round" d="M14 72 Q30 70 42 70 H132 V82 H122 Q112 84 110 92 V100 L126 104 V110 H54 V104 L70 100 V92 Q68 84 58 82 H46 Q30 80 14 72 Z"/>
+  <rect x="42" y="70" width="90" height="2.5" fill="#8C939A"/>
+  <rect class="fl-heat" x="50" y="68.5" width="72" height="4.5" rx="1.7" fill="url(#fl-heat)"/>
+</g>
+<ellipse class="fl-ring" cx="86" cy="70" rx="16" ry="5" fill="none" stroke="#F0A85A" stroke-width="2.4"/>
+<circle class="fl-flash" cx="86" cy="68" r="34" fill="url(#fl-flash)"/>
+<g fill="#FFD29A">
+  <circle class="fl-spark" cx="86" cy="68" r="2.4" style="--dx:-30px;--dy:-30px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="2" style="--dx:-48px;--dy:-14px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.8" style="--dx:-20px;--dy:-44px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.6" style="--dx:-60px;--dy:-2px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="2.4" style="--dx:32px;--dy:-28px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="2" style="--dx:50px;--dy:-12px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.8" style="--dx:18px;--dy:-46px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.6" style="--dx:62px;--dy:-4px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.6" style="--dx:-6px;--dy:-36px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.4" style="--dx:6px;--dy:-50px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.4" style="--dx:-38px;--dy:-40px"/>
+  <circle class="fl-spark" cx="86" cy="68" r="1.4" style="--dx:40px;--dy:-40px"/>
+</g>
+<g class="fl-hammer">
+  <path fill="#D58A36" transform="translate(136 42.7) rotate(-90) scale(1.4) translate(-32 -56)" d="M12.5 13.5 Q12.5 11 15 11 L37.5 11 Q40 11 42.38 11.76 L48.62 13.74 Q51 14.5 51 17 L51 23 Q51 25.5 48.62 26.26 L42.38 28.24 Q40 29 38.25 29 L38.25 29 Q36.5 29 36.5 31 L36.5 53.5 Q36.5 56 34 56 L30 56 Q27.5 56 27.5 53.5 L27.5 31 Q27.5 29 25.5 29 L15 29 Q12.5 29 12.5 26.5 Z"/>
+</g>
+</svg>

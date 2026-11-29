@@ -2,29 +2,40 @@
   {
     "date": "2026-11-29",
     "product": "Website",
+    "version": "0.3.0",
+    "title": "Plugins, a sharper logo and a new hero",
+    "items": [
+      "Vocal presets and sound packs now live together under Plugins.",
+      "Refined hammer logo and a new strike animation.",
+      "New home page hero and simpler wording throughout."
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "product": "Website",
     "version": "0.2.0",
     "title": "New logo and a cleaner, interactive site",
     "items": [
       "New rounded hammer logo.",
       "Try a step sequencer right on the home page.",
       "Simpler menu with a single Download button.",
-      "Explore what each FORGE VOCALS control does, and filter updates by product."
+      "Explore what each Forge Vocals control does, and filter updates by product."
     ]
   },
   {
     "date": "2026-11-29",
     "product": "Website",
     "version": "0.1.0",
-    "title": "THE FORGE website is live",
+    "title": "The Forge website is live",
     "items": [
       "First public version of the official website.",
-      "FORGE VOCALS catalogue opens with the Travis Scott-inspired preset (in development).",
-      "Machine-readable content catalogue at catalog/index.json for THE FORGE STUDIO."
+      "Forge Vocals catalogue opens with the Travis Scott-inspired preset (in development).",
+      "Machine-readable content catalogue at catalog/index.json for The Forge Studio."
     ]
   },
   {
     "date": "2026-11-29",
-    "product": "THE FORGE STUDIO",
+    "product": "The Forge Studio",
     "version": "—",
     "title": "Architecture approved",
     "items": [

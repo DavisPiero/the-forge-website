@@ -1,43 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import StepSequencer from '../components/StepSequencer.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
 import releases from '../content/releases.json';
 import { url } from '../lib/url';
 
 const products = [
-  { href: 'download', tag: 'Desktop app', name: 'THE FORGE STUDIO', text: 'Compose, record, mix and export, with a native low-latency audio engine.',
-    points: ['Piano roll & step sequencer', 'Playlist arrangement', 'Mixer with effects', 'Vocal recording & comping'], cta: 'See platforms' },
-  { href: 'vocals', tag: 'Vocal presets', name: 'FORGE VOCALS', text: 'Complete vocal chains inspired by artists’ production styles.',
-    points: ['Whole chain in one load', 'Follows your song’s key', 'Seven big controls', 'Every setting editable'], cta: 'Browse presets' },
-  { href: 'sounds', tag: 'Sound library', name: 'FORGE SOUNDS', text: 'Licensed drum kits, 808s, pianos, guitars and orchestral libraries.',
-    points: ['Preview before download', 'One-click install', 'Organised by category', 'Clear licences'], cta: 'Explore sounds' },
+  { href: 'download', tag: 'Desktop app', name: 'The Forge Studio', text: 'Compose, record, mix and export, with a native low-latency audio engine built for Apple Silicon.',
+    points: ['Piano roll & step sequencer', 'Playlist arrangement', 'Mixer with built-in effects', 'Vocal recording & comping'], cta: 'See platforms' },
+  { href: 'plugins', tag: 'Add-ons', name: 'Plugins', text: 'Artist-inspired vocal presets and licensed sound packs that install straight into the Studio.',
+    points: ['Whole vocal chain in one load', 'Follows your song’s key', 'Drum kits, 808s, instruments', 'Preview before you download'], cta: 'Browse plugins' },
 ];
 const milestones = [
   ['Website', 'done'], ['First working build', 'now'], ['Piano roll', ''], ['Arrangement & projects', ''],
-  ['Mixer & effects', ''], ['Vocal recording', ''], ['Vocal suite', ''], ['First FORGE VOCALS preset', ''],
+  ['Mixer & effects', ''], ['Vocal recording', ''], ['Vocal suite', ''], ['First vocal preset', ''],
 ];
 const latest = releases[0];
 ---
 <Base title="Home">
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Music studio · macOS &amp; Windows</p>
-        <h1>Don’t just make music. <span class="amber">Forge it.</span></h1>
-        <p class="intro">THE FORGE is a studio for writing, recording, mixing and finishing songs, with artist-inspired vocal presets and sound libraries that load straight into your project.</p>
-        <div class="ctas">
-          <a class="btn primary" href={url('download')}>Get THE FORGE STUDIO</a>
-          <a class="btn" href={url('vocals')}>Browse FORGE VOCALS</a>
-        </div>
-        <p class="status"><span class="badge amber">In development</span><span class="muted">No public build yet. Apple Silicon first.</span></p>
+    <HeroBackdrop />
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Music studio · macOS &amp; Windows</p>
+      <h1>Don’t just make music. <span class="amber">Forge it.</span></h1>
+      <p class="intro">The Forge is a studio for writing, recording, mixing and finishing songs, with vocal presets and sound packs that load straight into your project.</p>
+      <div class="ctas">
+        <a class="btn primary" href={url('download')}>Get The Forge Studio</a>
+        <a class="btn ghost" href={url('plugins')}>Browse Plugins</a>
       </div>
-      <div class="hero-demo"><StepSequencer /></div>
+      <p class="status"><span class="badge amber">In development</span><span class="muted">No public build yet. Apple Silicon first.</span></p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <h2 data-reveal>One studio, two libraries</h2>
+      <h2 data-reveal>One studio. Everything it needs.</h2>
       <div class="products">
         {products.map((p) => (
           <a class="card product" href={url(p.href)} data-reveal>
@@ -56,15 +52,14 @@ const latest = releases[0];
     <div class="wrap progress" data-reveal>
       <div>
         <h2>Where we are</h2>
-        <div class="track" role="list">
-          {milestones.map(([t, s], i) => (
-            <div class:list={['ms', s]} role="listitem">
-              <span class="dot" aria-hidden="true"></span>
-              <span class="ms-t">{t}</span>
+        <ol class="track">
+          {milestones.map(([t, s]) => (
+            <li class:list={['ms', s]}>
+              <span class="dot" aria-hidden="true"></span><span>{t}</span>
               {s === 'done' && <span class="sr">(done)</span>}{s === 'now' && <span class="sr">(in progress)</span>}
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
       <a class="card latest" href={url('updates')}>
         <p class="muted small">Latest · {latest.date}</p>
@@ -77,21 +72,24 @@ const latest = releases[0];
 </Base>
 
 <style>
-  .hero { padding: 64px 0 72px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; letter-spacing: -.01em; }
+  .hero { position: relative; padding: 120px 0 132px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, var(--charcoal) 0%, rgba(23,25,27,.92) 30%, rgba(23,25,27,.55) 52%, transparent 72%); }
+  .hero-copy { position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(38px, 5.6vw, 68px); font-weight: 800; letter-spacing: -.015em; max-width: 640px; }
   .amber { color: var(--amber); }
-  .intro { font-size: 18px; color: var(--muted); max-width: 540px; }
-  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 20px; }
+  .intro { font-size: 19px; color: var(--muted); max-width: 520px; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0 22px; }
+  .btn.ghost { background: rgba(23,25,27,.6); backdrop-filter: blur(4px); }
   .status { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-  .product { display: flex; flex-direction: column; text-decoration: none; color: var(--silver); }
-  .product h3 { margin: 14px 0 6px; }
-  .product ul { list-style: none; padding: 0; margin: 4px 0 20px; font-size: 14.5px; }
-  .product li { padding: 6px 0; border-top: 1px solid var(--line); }
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .product { display: flex; flex-direction: column; text-decoration: none; color: var(--silver); padding: 28px; }
+  .product h3 { margin: 14px 0 6px; font-size: 24px; }
+  .product ul { list-style: none; padding: 0; margin: 6px 0 22px; font-size: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .product li { padding: 8px 0; border-top: 1px solid var(--line); }
   .go { margin-top: auto; color: var(--amber); font-weight: 600; font-size: 14px; }
   .progress { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
-  .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 12px; margin-top: 20px; }
+  .track { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 12px; margin: 20px 0 0; }
   .ms { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--titanium); }
   .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--titanium); flex: none; }
   .ms.done { color: var(--muted); } .ms.done .dot { background: var(--titanium); }
@@ -99,17 +97,14 @@ const latest = releases[0];
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .latest { text-decoration: none; color: var(--silver); display: flex; flex-direction: column; }
   .small { font-size: 13px; margin: 0 0 6px; }
-  @media (max-width: 980px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-    .products { grid-template-columns: 1fr 1fr; }
-    .progress { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .hero { padding: 32px 0 40px; }
-    .intro { font-size: 16.5px; }
-    .ctas { margin: 22px 0 16px; }
+  @media (max-width: 980px) { .progress { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .hero { padding: 56px 0 140px; }
+    .hero::after { background: linear-gradient(180deg, var(--charcoal) 0%, rgba(23,25,27,.85) 55%, transparent 85%); }
+    .intro { font-size: 17px; }
     .ctas .btn { flex: 1 1 auto; justify-content: center; }
     .products { grid-template-columns: 1fr; }
+    .product ul { grid-template-columns: 1fr; }
     .track { grid-template-columns: 1fr 1fr; }
   }
 </style>

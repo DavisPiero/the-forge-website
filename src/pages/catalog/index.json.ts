@@ -1,4 +1,4 @@
-// Machine-readable content catalogue read by THE FORGE STUDIO.
+// Machine-readable content catalogue read by The Forge Studio.
 // Generated from the same data as the website pages, so they never disagree.
 import vocals from '../../content/vocals.json';
 import sounds from '../../content/sounds.json';

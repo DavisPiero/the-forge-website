@@ -1,5 +1,5 @@
 [
-  { "id": "core-drums", "name": "FORGE Core Drums", "type": "Drum kit", "status": "planned", "summary": "Kicks, snares, hats, claps and percussion for trap and hip-hop. Ships with THE FORGE STUDIO." },
-  { "id": "core-808", "name": "FORGE 808s", "type": "808 collection", "status": "planned", "summary": "Tuned, multi-length 808 bass one-shots playable across the keyboard." },
-  { "id": "core-keys", "name": "FORGE Keys", "type": "Piano library", "status": "planned", "summary": "Multisampled grand and electric piano with velocity layers." }
+  { "id": "core-drums", "name": "Forge Core Drums", "type": "Drum kit", "status": "planned", "summary": "Kicks, snares, hats, claps and percussion for trap and hip-hop. Ships with The Forge Studio." },
+  { "id": "core-808", "name": "Forge 808s", "type": "808 collection", "status": "planned", "summary": "Tuned, multi-length 808 bass one-shots playable across the keyboard." },
+  { "id": "core-keys", "name": "Forge Keys", "type": "Piano library", "status": "planned", "summary": "Multisampled grand and electric piano with velocity layers." }
 ]
